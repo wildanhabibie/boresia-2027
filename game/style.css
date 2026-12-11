@@ -32,7 +32,8 @@ img{display:block;max-width:100%;image-rendering:pixelated}
 .story-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.story-choices button{flex:1 1 220px;text-align:left}
 .handbox{display:grid;gap:6px}.hand-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.legend{display:flex;gap:8px;flex-wrap:wrap}.legend span{font-size:12px;border:1px solid var(--line);padding:2px 6px}
 .hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;min-height:0}
-.card{display:flex;flex-direction:column;gap:6px;background:#111;border:1px solid var(--line);padding:5px;text-align:left;min-width:0;outline:1px solid #343434;outline-offset:-3px}.card:hover:not(:disabled){outline:2px solid var(--ink);outline-offset:0}.card .art{position:relative}.card img{width:100%;aspect-ratio:1.35;object-fit:cover;border:1px solid var(--line)}.card .badge{position:absolute;left:4px;top:4px;background:var(--ink);color:#111;padding:2px 5px;font-weight:bold;font-size:11px}.card h3{margin:0;font-size:12px;min-height:2.5em}.card .desc{font-size:10px;color:var(--muted);line-height:1.25}.card .fx{font-size:10px;border-top:1px dashed var(--line);padding-top:5px;margin-top:auto}.card .cost{font-size:11px;font-weight:bold}.card .why{font-size:10px;border:1px dashed var(--line);padding:3px}
+.card{display:flex;flex-direction:column;gap:6px;background:#111;border:1px solid var(--line);padding:5px;text-align:left;min-width:0;outline:1px solid #343434;outline-offset:-3px}.card:hover:not(:disabled){outline:2px solid var(--ink);outline-offset:0}.card .art{position:relative}.card img{width:100%;aspect-ratio:1.35;object-fit:cover;border:1px solid var(--line)}.card .badge{position:absolute;left:4px;top:4px;background:var(--ink);color:#111;padding:2px 5px;font-weight:bold;font-size:11px}.card h3{margin:0;font-size:12px;min-height:2.5em}.card .desc{font-size:10px;color:var(--muted);line-height:1.25}.card .fx{font-size:10px;border-top:1px dashed var(--line);padding-top:5px;margin-top:auto;flex-shrink:0}
+.card .desc,.card h3,.card .cost{flex-shrink:0}.card .cost{font-size:11px;font-weight:bold}.card .why{font-size:10px;border:1px dashed var(--line);padding:3px}
 .bottom-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding-top:4px}.bottom-controls .left,.bottom-controls .right{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .office img{width:100%;max-height:220px;object-fit:cover;object-position:50% 50%;border:1px solid var(--line);margin-bottom:8px;background:#0a0a0a}.quote{font-size:12px;line-height:1.4;margin:8px 0}
 .minister{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}.minister b{display:block;font-size:12px;margin:2px 0}.minister .tiny{line-height:1.35}.cabinet-gif{width:100%;max-height:150px;object-fit:contain;background:#0a0a0a;border:1px solid var(--line);margin:4px 0}
@@ -60,8 +61,8 @@ img{display:block;max-width:100%;image-rendering:pixelated}
 .intent span{display:block;line-height:1.35}
 .card{overflow:hidden}
 .card h3{font-size:11px;line-height:1.2;overflow-wrap:break-word}
-.card .fx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .fx{display:block;overflow:visible}
+.card .desc{display:block;overflow:visible}
 .card .fx{line-height:1.35}
 .hand-head{flex-wrap:wrap;row-gap:4px}
 .hand-head .tiny{flex-basis:100%}
@@ -74,24 +75,25 @@ img{display:block;max-width:100%;image-rendering:pixelated}
   .runmeta .mini{padding:4px;font-size:11px}
   .stats{gap:3px}.stat{font-size:11px}.stat .bar{height:6px}
   .enemy-info h2{font-size:20px}.enemy-info p{font-size:12px}
-  .enemybox{gap:6px;max-height:300px}
+  .enemybox{gap:6px;max-height:240px}
   .office img{max-height:148px}
   .quote{font-size:11px;margin:6px 0}
-  .card img{aspect-ratio:1.25}
+  .card img{aspect-ratio:1.6}
   .card{gap:3px;padding:4px}
   .card h3{min-height:2.2em}
   .card .cost{font-size:10px;line-height:1.25}
   .card .desc{line-height:1.15}
   .enemy-info h2{font-size:19px}
   .battle-numbers div{padding:4px}
-  .card .desc{-webkit-line-clamp:3}
+  .card .desc{display:block;overflow:visible}
   .main{grid-template-columns:minmax(210px,23%) minmax(0,1fr) minmax(240px,25%)}
   .stack{grid-template-rows:auto minmax(0,1fr)}
   .stack .frame:last-child{overflow-y:auto}
-  .stack.fill{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  .stack.fill{grid-template-rows:auto minmax(0,1fr)}
   .stack.fill .frame{overflow-y:auto}
-  .office img{max-height:90px}
-  .office img.cabinet-gif{max-height:110px}
+  .office img{max-height:56px}
+  .office img.cabinet-gif{max-height:80px;object-fit:contain}
+  .office img.cabinet-gif.tall{max-height:150px}
   .office img.cabinet-gif.tall{max-height:180px}
   .handbox{overflow-y:auto}
   .hand{min-height:0}
