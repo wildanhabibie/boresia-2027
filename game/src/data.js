@@ -700,7 +700,7 @@ const STAT_LABEL = {
 const ENEMIES = {
  "debt_mountain": {
   "name": "THE DEBT MOUNTAIN",
-  "art": "kolpo.png",
+  "art": "debt_mountain.png",
   "hp": 22,
   "desc": "Tumpukan utang, bunga, dan jatuh tempo menindih republik.",
   "intents": [
@@ -935,7 +935,7 @@ const ENEMIES = {
  },
  "pandemic": {
   "name": "THE GREAT PANDEMIC",
-  "art": "tabe.png",
+  "art": "pandemic.png",
   "hp": 20,
   "desc": "Wabah menguji kapasitas sistem kesehatan dan ekonomi.",
   "intents": [
@@ -1029,7 +1029,7 @@ const ENEMIES = {
  },
  "dissolution": {
   "name": "THE DISSOLUTION OF BORESIA",
-  "art": "palace.png",
+  "art": "dissolution.png",
   "hp": 31,
   "desc": "Krisis konstitusional dan teritorial mengancam keberlangsungan republik.",
   "intents": [
