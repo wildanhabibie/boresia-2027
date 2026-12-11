@@ -237,7 +237,7 @@ kbd{font:inherit;font-size:10px;border:1px solid currentColor;padding:0 3px;marg
 .newsbar span{overflow:hidden;text-overflow:ellipsis}.newsbar .sep{color:var(--line)}
 
 /* ---------- overlay & modal ---------- */
-.overlay{position:fixed;inset:0;background:rgba(9,9,9,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
 .overlay::before{content:"";position:absolute;inset:0;background:var(--dither);opacity:.06;pointer-events:none}
 .modal{position:relative;background:var(--panel);border:2px solid var(--ink);outline:1px solid var(--line);outline-offset:-6px;box-shadow:8px 8px 0 var(--line);padding:16px 18px;max-width:560px;width:100%;max-height:calc(100dvh - 24px);overflow:auto;animation:modalin .18s steps(3)}
 .modal.wide{max-width:900px}
@@ -337,8 +337,8 @@ kbd{font:inherit;font-size:10px;border:1px solid currentColor;padding:0 3px;marg
   .controls .phone-only{display:none}
   .statstrip{grid-area:strip;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 6px;border:1px solid var(--line);padding:3px 5px;cursor:pointer}
   .statstrip .stat{font-size:10px}.statstrip .stat b{font-size:11px}.statstrip .bar{height:4px}
-  .topbar{gap:6px;padding:3px 5px}.brand h1{font-size:14px}.brand .flag{width:24px;height:24px}
-  .runinfo{justify-content:flex-start;overflow:hidden}.ri-chip{padding:0 5px}.ri-chip b{font-size:13px}.ri-chip small{font-size:9px}
+  .topbar{gap:6px;padding:3px 5px;flex-wrap:wrap}.brand h1{font-size:14px}.brand .flag{width:24px;height:24px}
+  .runinfo{justify-content:space-between;overflow:hidden;order:3;flex-basis:100%}.ri-chip{padding:0 5px}.ri-chip b{font-size:13px}.ri-chip small{font-size:9px}
   .controls button{padding:5px 6px;font-size:12px}.seg button{padding:5px 4px}
   .stage{padding:6px}
   .advisor{display:flex;position:absolute!important;left:4px;right:4px;bottom:4px;gap:6px;align-items:center;font-size:11px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);padding:2px 4px;white-space:nowrap;overflow:hidden}
