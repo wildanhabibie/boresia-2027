@@ -1,4 +1,5 @@
 // BORESIA: data from original 38-card roster, revised for bilingual simulation.
+// Revisi 11 Des 2026: lore disambungkan, teks intent dihitung ulang dari efeknya, nama gambar disesuaikan.
 const CARDS = [
  {
   "id": 1,
@@ -272,7 +273,8 @@ const CARDS = [
   "text": "Meningkatkan kompetensi. Mengurangi dukungan elite.",
   "fx": {
    "inst": 5,
-   "trust": -1
+   "trust": -1,
+   "par": -2
   },
   "idName": "Kabinet Teknokrat",
   "enText": "Improve expertise; political resistance.",
@@ -289,7 +291,8 @@ const CARDS = [
   "text": "Dukungan parlemen. Dapat menimbulkan tuntutan konsesi.",
   "fx": {
    "trust": 3,
-   "inst": 2
+   "inst": 2,
+   "par": 3
   },
   "idName": "Koalisi Politik",
   "enText": "Secure parliamentary support at a cost.",
@@ -325,7 +328,8 @@ const CARDS = [
   "fx": {
    "trust": -3,
    "inst": -2,
-   "unity": 1
+   "unity": 1,
+   "par": 2
   },
   "idName": "Politik Dinasti",
   "enText": "Trade merit for political loyalty.",
@@ -376,7 +380,8 @@ const CARDS = [
   "text": "Mengatur ekosistem informasi. Dampak sesuai pengawasan.",
   "fx": {
    "trust": -2,
-   "inst": 2
+   "inst": 2,
+   "lib": -3
   },
   "idName": "Regulasi Media",
   "enText": "Regulate media; civil liberties at risk.",
@@ -582,7 +587,8 @@ const CARDS = [
   "fx": {
    "unity": 2,
    "inst": -3,
-   "trust": -2
+   "trust": -2,
+   "lib": -3
   },
   "idName": "Kekuasaan Darurat",
   "enText": "Temporary executive powers; institutional risk.",
@@ -701,7 +707,7 @@ const ENEMIES = {
    {
     "label": "INTEREST DUE",
     "idLabel": "BUNGA JATUH TEMPO",
-    "text": "Debt +8, Economy -6",
+    "text": "Debt +4, Economy -3",
     "fx": {
      "debt": 4,
      "eco": -3
@@ -710,7 +716,7 @@ const ENEMIES = {
    {
     "label": "CREDIT FREEZE",
     "idLabel": "PEMBEKUAN KREDIT",
-    "text": "Economy -8, Trust -4",
+    "text": "Economy -4, Trust -2",
     "fx": {
      "eco": -4,
      "trust": -2
@@ -719,7 +725,7 @@ const ENEMIES = {
    {
     "label": "AUSTERITY DEMAND",
     "idLabel": "TUNTUTAN PENGHEMATAN",
-    "text": "Welfare -7, Trust -5",
+    "text": "Welfare -3, Trust -2",
     "fx": {
      "welfare": -3,
      "trust": -2
@@ -748,7 +754,7 @@ const ENEMIES = {
    {
     "label": "FISCAL DEMAND",
     "idLabel": "TUNTUTAN FISKAL",
-    "text": "Unity -7, Economy -4",
+    "text": "Unity -3, Economy -2",
     "fx": {
      "unity": -3,
      "eco": -2
@@ -757,7 +763,7 @@ const ENEMIES = {
    {
     "label": "REGIONAL BLOCKADE",
     "idLabel": "BLOKADE DAERAH",
-    "text": "Economy -7, Welfare -4",
+    "text": "Economy -3, Welfare -2",
     "fx": {
      "eco": -3,
      "welfare": -2
@@ -766,7 +772,7 @@ const ENEMIES = {
    {
     "label": "AUTONOMY ULTIMATUM",
     "idLabel": "ULTIMATUM OTONOMI",
-    "text": "Unity -9",
+    "text": "Unity -4",
     "fx": {
      "unity": -4
     }
@@ -795,7 +801,7 @@ const ENEMIES = {
    {
     "label": "CAMPUS OCCUPATION",
     "idLabel": "PENDUDUKAN KAMPUS",
-    "text": "Trust -6, Institutions -5",
+    "text": "Trust -3, Institutions -2",
     "fx": {
      "trust": -3,
      "inst": -2
@@ -804,7 +810,7 @@ const ENEMIES = {
    {
     "label": "STREET MARCH",
     "idLabel": "PAWAI JALANAN",
-    "text": "Unity -5, Trust -6",
+    "text": "Unity -2, Trust -3",
     "fx": {
      "unity": -2,
      "trust": -3
@@ -813,7 +819,7 @@ const ENEMIES = {
    {
     "label": "VIRAL MANIFESTO",
     "idLabel": "MANIFESTO VIRAL",
-    "text": "Trust -8",
+    "text": "Trust -4",
     "fx": {
      "trust": -4
     }
@@ -837,12 +843,12 @@ const ENEMIES = {
   "name": "THE OLIGARCH'S ULTIMATUM",
   "art": "oligarch.png",
   "hp": 21,
-  "desc": "Konsorsium mineral mengancam menarik seluruh investasinya.",
+  "desc": "Konsorsium nikel Sulvara mengancam menarik seluruh investasinya.",
   "intents": [
    {
     "label": "CAPITAL FLIGHT",
     "idLabel": "PELARIAN MODAL",
-    "text": "Economy -9, Debt +4",
+    "text": "Economy -4, Debt +2",
     "fx": {
      "eco": -4,
      "debt": 2
@@ -851,7 +857,7 @@ const ENEMIES = {
    {
     "label": "MEDIA BLACKOUT",
     "idLabel": "PEMADAMAN MEDIA",
-    "text": "Trust -7, Corruption +5",
+    "text": "Trust -3, Corruption +2",
     "fx": {
      "trust": -3,
      "corr": 2
@@ -860,7 +866,7 @@ const ENEMIES = {
    {
     "label": "CONTRACT THREAT",
     "idLabel": "ANCAMAN KONTRAK",
-    "text": "Sovereignty -6, Economy -5",
+    "text": "Sovereignty -3, Economy -2",
     "fx": {
      "sov": -3,
      "eco": -2
@@ -868,7 +874,7 @@ const ENEMIES = {
    }
   ],
   "idName": "Ultimatum Oligark",
-  "enDesc": "Mining consortium threatens to withdraw investment.",
+  "enDesc": "The Sulvara nickel consortium threatens to pull all of its investment.",
   "aff": [
    "Economy",
    "Politics"
@@ -877,19 +883,20 @@ const ENEMIES = {
    18,
    20,
    3,
-   6
+   6,
+   8
   ]
  },
  "xin_sea": {
   "name": "THE NORTHERN XIN SEA DISPUTE",
   "art": "naval.png",
   "hp": 23,
-  "desc": "Xin memperluas patroli di perairan sengketa dan mencegat nelayan Boresia.",
+  "desc": "Xin memperluas patroli di perairan sengketa dan mencegat nelayan Malukor dan Sulvara.",
   "intents": [
    {
     "label": "PATROL EXPANSION",
     "idLabel": "PERLUASAN PATROLI",
-    "text": "Sovereignty -8, Economy -4",
+    "text": "Sovereignty -4, Economy -2",
     "fx": {
      "sov": -4,
      "eco": -2
@@ -898,7 +905,7 @@ const ENEMIES = {
    {
     "label": "FISHING BLOCKADE",
     "idLabel": "BLOKADE NELAYAN",
-    "text": "Economy -7, Welfare -5",
+    "text": "Economy -3, Welfare -2",
     "fx": {
      "eco": -3,
      "welfare": -2
@@ -907,7 +914,7 @@ const ENEMIES = {
    {
     "label": "DIPLOMATIC PRESSURE",
     "idLabel": "TEKANAN DIPLOMATIK",
-    "text": "Sovereignty -6, Trust -4",
+    "text": "Sovereignty -3, Trust -2",
     "fx": {
      "sov": -3,
      "trust": -2
@@ -915,7 +922,7 @@ const ENEMIES = {
    }
   ],
   "idName": "Sengketa Laut Xin Utara",
-  "enDesc": "Xin proposes contested maritime arrangements.",
+  "enDesc": "Xin expands patrols in disputed waters and intercepts fishers from Malukor and Sulvara.",
   "aff": [
    "Diplomacy"
   ],
@@ -935,7 +942,7 @@ const ENEMIES = {
    {
     "label": "OUTBREAK SURGE",
     "idLabel": "LONJAKAN WABAH",
-    "text": "Welfare -9, Economy -5",
+    "text": "Welfare -4, Economy -2",
     "fx": {
      "welfare": -4,
      "eco": -2
@@ -944,7 +951,7 @@ const ENEMIES = {
    {
     "label": "HOSPITAL STRAIN",
     "idLabel": "RUMAH SAKIT KEWALAHAN",
-    "text": "Welfare -7, Trust -5",
+    "text": "Welfare -3, Trust -2",
     "fx": {
      "welfare": -3,
      "trust": -2
@@ -953,7 +960,7 @@ const ENEMIES = {
    {
     "label": "SUPPLY COLLAPSE",
     "idLabel": "PASOKAN RUNTUH",
-    "text": "Economy -8",
+    "text": "Economy -4",
     "fx": {
      "eco": -4
     }
@@ -973,14 +980,14 @@ const ENEMIES = {
  },
  "pavora": {
   "name": "THE PAVORA INDEPENDENCE CRISIS",
-  "art": "governor.png",
+  "art": "pavora_leader.png",
   "hp": 25,
-  "desc": "Pavora menuntut penentuan status. Dunia menonton.",
+  "desc": "Sora Mandira, Ketua Dewan Rakyat Pavora, menuntut penentuan status, dan Tolesi membawanya ke forum regional. Dunia menonton.",
   "intents": [
    {
     "label": "REFERENDUM THREAT",
     "idLabel": "ANCAMAN REFERENDUM",
-    "text": "Unity -10, Sovereignty -5",
+    "text": "Unity -4, Sovereignty -2",
     "fx": {
      "unity": -4,
      "sov": -2
@@ -989,7 +996,7 @@ const ENEMIES = {
    {
     "label": "FOREIGN MEDDLING",
     "idLabel": "CAMPUR TANGAN ASING",
-    "text": "Sovereignty -7, Unity -5",
+    "text": "Sovereignty -3, Unity -2",
     "fx": {
      "sov": -3,
      "unity": -2
@@ -998,7 +1005,7 @@ const ENEMIES = {
    {
     "label": "STATUS RALLY",
     "idLabel": "UNJUK RASA STATUS",
-    "text": "Unity -8, Trust -4",
+    "text": "Unity -4, Trust -2",
     "fx": {
      "unity": -4,
      "trust": -2
@@ -1006,7 +1013,7 @@ const ENEMIES = {
    }
   ],
   "idName": "Krisis Kemerdekaan Pavora",
-  "enDesc": "Pavora demands a settlement on its political status.",
+  "enDesc": "Sora Mandira, Chair of the Pavora People's Council, demands a settlement on its status, and Tolesi takes it to a regional forum. The world watches.",
   "aff": [
    "Unity",
    "Welfare"
@@ -1029,7 +1036,7 @@ const ENEMIES = {
    {
     "label": "CONSTITUTIONAL COLLAPSE",
     "idLabel": "KONSTITUSI RUNTUH",
-    "text": "Institutions -9, Unity -7",
+    "text": "Institutions -4, Unity -3",
     "fx": {
      "inst": -4,
      "unity": -3
@@ -1038,7 +1045,7 @@ const ENEMIES = {
    {
     "label": "TERRITORIAL FRACTURE",
     "idLabel": "WILAYAH RETAK",
-    "text": "Unity -10, Sovereignty -8",
+    "text": "Unity -4, Sovereignty -4",
     "fx": {
      "unity": -4,
      "sov": -4
@@ -1047,7 +1054,7 @@ const ENEMIES = {
    {
     "label": "THE FINAL HOUR",
     "idLabel": "JAM TERAKHIR",
-    "text": "Trust -9, Economy -8",
+    "text": "Trust -4, Economy -4",
     "fx": {
      "trust": -4,
      "eco": -4
@@ -1075,7 +1082,7 @@ const ENEMIES = {
   "desc": "Xin mengklaim Tairen; pemerintahan Tairen mempertahankan administrasi mandiri. United Border terlibat dalam persaingan strategis. Pasokan cip Boresia terganggu.",
   "enDesc": "Xin claims Tairen, whose government maintains self-rule. United Border is involved in the strategic rivalry. Boresian chip supplies are disrupted.",
   "hp": 23,
-  "art": "naval.png",
+  "art": "tairen_strait.png",
   "aff": [
    "Diplomacy",
    "Economy"
@@ -1085,7 +1092,8 @@ const ENEMIES = {
    28,
    1,
    2,
-   25
+   25,
+   24
   ],
   "intents": [
    {
@@ -1093,7 +1101,9 @@ const ENEMIES = {
     "fx": {
      "eco": -4,
      "welfare": -2
-    }
+    },
+    "idLabel": "KELANGKAAN CIP",
+    "text": "Economy -4, Welfare -2"
    },
    {
     "label": "DIPLOMATIC PRESSURE",
@@ -1101,7 +1111,54 @@ const ENEMIES = {
     "fx": {
      "sov": -3,
      "trust": -2
-    }
+    },
+    "text": "Sovereignty -3, Trust -2"
+   }
+  ]
+ },
+ "singora_banker": {
+  "name": "THE SINGORA BANKER",
+  "idName": "Bankir Singora",
+  "art": "singora_banker.png",
+  "hp": 24,
+  "desc": "Lucian Vey, bankir Singora yang menyimpan rekening rahasia pejabat Boresia, menagih utang lama dan mengancam membuka daftar nasabahnya.",
+  "enDesc": "Lucian Vey, the Singora banker who holds Boresian officials' secret accounts, calls in old debts and threatens to publish the client list.",
+  "aff": [
+   "Politics",
+   "Economy"
+  ],
+  "preferred": [
+   18,
+   20,
+   6
+  ],
+  "intents": [
+   {
+    "label": "CALLED-IN LOANS",
+    "idLabel": "TAGIHAN UTANG LAMA",
+    "fx": {
+     "debt": 4,
+     "eco": -2
+    },
+    "text": "Debt +4, Economy -2"
+   },
+   {
+    "label": "CLIENT LIST LEAK",
+    "idLabel": "BOCORAN DAFTAR NASABAH",
+    "fx": {
+     "trust": -3,
+     "corr": 3
+    },
+    "text": "Trust -3, Corruption +3"
+   },
+   {
+    "label": "CAPITAL FREEZE",
+    "idLabel": "PEMBEKUAN DANA",
+    "fx": {
+     "eco": -3,
+     "inst": -2
+    },
+    "text": "Economy -3, Institutions -2"
    }
   ]
  }
@@ -1109,7 +1166,7 @@ const ENEMIES = {
 const EVENTS = [
  {
   "title": "THE SCHOOL MEAL SCANDAL",
-  "text": "Program makanan sekolah bermasalah pengadaan. Media menuntut jawaban.",
+  "text": "Setelah kasus keracunan di sekolah, penyidik menemukan pengadaan makanan sekolah bermasalah. Media menuntut jawaban.",
   "a": {
    "label": "Audit the suppliers",
    "fx": {
@@ -1131,10 +1188,10 @@ const EVENTS = [
   "idName": "Skandal Makan Sekolah",
   "id": "school_meal_scandal",
   "art": "event_food_poisoning.gif",
-  "enText": "School meals procurement is questioned."
+  "enText": "After the school poisoning case, investigators find the school meal procurement was rigged. The media demands answers."
  },
  {
-  "title": "THE SINGORAN ACCOUNTS",
+  "title": "THE SINGORA ACCOUNTS",
   "text": "Penyelidikan menemukan aset pejabat di luar negeri.",
   "a": {
    "label": "Seize and prosecute",
@@ -1156,7 +1213,7 @@ const EVENTS = [
   },
   "idName": "Rekening Singora",
   "id": "singora_accounts",
-  "art": "event_naval_war.png",
+  "art": "event_singora_accounts.gif",
   "enText": "Investigators find officials’ overseas assets."
  },
  {
@@ -1182,7 +1239,7 @@ const EVENTS = [
   },
   "idName": "Kekeringan Nusara",
   "id": "nusara_drought",
-  "art": "industry.png",
+  "art": "event_nusara_drought.gif",
   "enText": "Drought threatens Nusara food supplies."
  },
  {
@@ -1208,12 +1265,12 @@ const EVENTS = [
   },
   "idName": "Ledakan Nikel Sulvara",
   "id": "sulvara_nickel",
-  "art": "event_palace_fire.png",
+  "art": "event_sulvara_nickel.gif",
   "enText": "Nickel prices surge; investors seek concessions."
  },
  {
   "title": "THE GREAT BRAIN DRAIN",
-  "text": "Tenaga profesional meninggalkan Boresia.",
+  "text": "Gelombang kedua tenaga profesional meninggalkan Boresia. Rumah sakit dan kampus mulai kosong.",
   "a": {
    "label": "Retention grants",
    "fx": {
@@ -1235,7 +1292,7 @@ const EVENTS = [
   "idName": "Arus Talenta Keluar",
   "id": "talent_outflow",
   "art": "event_brain_drain.gif",
-  "enText": "Professionals are leaving Boresia."
+  "enText": "A second wave of professionals leaves Boresia. Hospitals and campuses start to empty."
  },
  {
   "title": "THE FALUVIR INCIDENT",
@@ -1260,16 +1317,16 @@ const EVENTS = [
   },
   "idName": "Insiden Faluvir",
   "id": "faluvir_incident",
-  "art": "event_naval_standoff.png",
+  "art": "event_faluvir_incident.gif",
   "enText": "Online disputes escalate into diplomatic tension."
  },
  {
   "title": "THE SILICON SHORTAGE",
   "idName": "Kelangkaan Cip",
   "id": "chip_shortage",
-  "art": "event_parliament_split.png",
+  "art": "event_chip_shortage.gif",
   "text": "Ketegangan Selat Tairen mengganggu pasokan cip.",
-  "enText": "Tairen Strait tension disrupts chip supplies.",
+  "enText": "Tensions in the Tairen Strait disrupt chip supplies.",
   "a": {
    "label": "Diversify suppliers",
    "idLabel": "Diversifikasi pemasok",
@@ -1290,12 +1347,12 @@ const EVENTS = [
   }
  },
  {
-  "title": "THE VOHENG REFUGEES",
-  "idName": "Pengungsi Voheng",
+  "title": "THE VOHENG CAMPS",
+  "idName": "Kamp Pengungsi Voheng",
   "id": "voheng_refugees",
   "art": "event_refugees_monmor.gif",
-  "text": "Pengungsi dari konflik Monmor meminta perlindungan.",
-  "enText": "Refugees from Monmor seek protection.",
+  "text": "Gelombang kedua pengungsi dari konflik Monmor tiba di kamp Voheng. Kamp penuh dan daerah sekitar mulai resah.",
+  "enText": "A second wave of refugees from the Monmor conflict reaches the Voheng camps. The camps are full and nearby towns grow restless.",
   "a": {
    "label": "Coordinate humanitarian aid",
    "idLabel": "Koordinasi bantuan kemanusiaan",
@@ -1318,7 +1375,7 @@ const EVENTS = [
   "title": "THE TOLESIAN RESOLUTION",
   "idName": "Resolusi Tolesi",
   "id": "tolesi_resolution",
-  "art": "event_pavora_independent.png",
+  "art": "event_tolesi_resolution.gif",
   "text": "Tolesi mengangkat status Pavora di forum internasional.",
   "enText": "Tolesi raises Pavora’s status in a regional forum.",
   "a": {
@@ -1345,8 +1402,8 @@ const EVENTS = [
   "idName": "Krisis Hutan Kaldor",
   "id": "kaldor_crisis",
   "art": "event_forest_fire.gif",
-  "text": "Kerusakan hutan memicu konflik dan kerugian ekonomi.",
-  "enText": "Forest degradation triggers conflict and economic losses.",
+  "text": "Api di Hutan Kaldor padam, tapi lahan rusak memicu konflik warga dan kerugian ekonomi.",
+  "enText": "The Kaldor fires are out, but the damaged land sparks local conflict and economic losses.",
   "a": {
    "label": "Fund restoration",
    "idLabel": "Danai pemulihan",
@@ -1367,5 +1424,5 @@ const EVENTS = [
   }
  }
 ];
-const REGIONS = [["Javerra", 36, 82, 56, "Industry / capital", "Industri / ibu kota"], ["Samora", 19, 71, 47, "Oil / estates", "Minyak / perkebunan"], ["Kaldor", 15, 68, 54, "Forests / minerals", "Hutan / mineral"], ["Sulvara", 12, 66, 49, "Nickel / fisheries", "Nikel / perikanan"], ["Pavora", 8, 43, 60, "Copper / gold", "Tembaga / emas"], ["Malukor", 5, 69, 44, "Maritime trade", "Perdagangan laut"], ["Nusara", 5, 65, 42, "Tourism / agriculture", "Pariwisata / pertanian"]];
-const NATIONS = [["Republic of Xin", 62, "Industry, disputed waters", "Industri, sengketa laut"], ["United Border", 54, "Security, technology", "Keamanan, teknologi"], ["Frogensia", 45, "Border trade, rival", "Dagang perbatasan, rival"], ["Singora", 68, "Finance", "Keuangan"], ["Faluvir", 49, "Digital disputes", "Perselisihan digital"], ["Monmor", 40, "Conflict, refugees", "Konflik, pengungsi"], ["Elephana", 57, "Monarchy, tourism", "Monarki, pariwisata"], ["Tolesi", 33, "Historical tensions, Pavora", "Ketegangan historis, Pavora"], ["Kamboidte", 55, "Investment", "Investasi"], ["Voitnum", 53, "Manufacturing rival", "Pesaing manufaktur"], ["North Korda", 32, "Xin partner", "Mitra Xin"], ["Austraven", 57, "Regional security", "Keamanan kawasan"], ["Vostark", 48, "Energy, defense", "Energi, pertahanan"], ["Nipporan", 72, "Manufacturing", "Manufaktur"], ["Indrava", 60, "Large market", "Pasar besar"], ["South Korda", 65, "Electronics", "Elektronik"], ["Euravian Union", 62, "Trade standards", "Standar perdagangan"], ["Al-Qamari", 66, "Energy investment", "Investasi energi"], ["Republic of Tairen", 51, "Self-rule, chips, Xin dispute", "Pemerintahan mandiri, cip, sengketa Xin"]];
+const REGIONS = [["Javerra",36,82,56,"Industry / capital","Industri / ibu kota"],["Samora",19,71,47,"Oil / estates","Minyak / perkebunan"],["Kaldor",15,68,54,"Forests / minerals","Hutan / mineral"],["Sulvara",12,66,49,"Nickel / fisheries","Nikel / perikanan"],["Pavora",8,43,60,"Copper / gold","Tembaga / emas"],["Malukor",5,69,44,"Maritime trade","Perdagangan laut"],["Nusara",5,65,42,"Tourism / agriculture","Pariwisata / pertanian"]];
+const NATIONS = [["Republic of Xin",62,"Industry, disputed waters","Industri, sengketa laut"],["United Border",54,"Security, technology","Keamanan, teknologi"],["Frogensia",45,"Border trade, rival","Dagang perbatasan, rival"],["Singora",68,"Finance","Keuangan"],["Faluvir",49,"Digital disputes","Perselisihan digital"],["Monmor",40,"Conflict, refugees","Konflik, pengungsi"],["Elephana",57,"Monarchy, tourism","Monarki, pariwisata"],["Tolesi",33,"Historical tensions, Pavora","Ketegangan historis, Pavora"],["Kamboidte",55,"Investment","Investasi"],["Voitnum",53,"Manufacturing rival","Pesaing manufaktur"],["North Korda",32,"Xin partner","Mitra Xin"],["Austraven",57,"Regional security","Keamanan kawasan"],["Vostark",48,"Energy, defense","Energi, pertahanan"],["Nipporan",72,"Manufacturing","Manufaktur"],["Indrava",60,"Large market","Pasar besar"],["South Korda",65,"Electronics","Elektronik"],["Euravian Union",62,"Trade standards","Standar perdagangan"],["Al-Qamari",66,"Energy investment","Investasi energi"],["Republic of Tairen",51,"Self-rule, chips, Xin dispute","Pemerintahan mandiri, cip, sengketa Xin"]];
