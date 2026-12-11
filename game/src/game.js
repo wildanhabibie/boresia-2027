@@ -178,9 +178,14 @@ function shuffle(arr){arr=[...arr]; for(let i=arr.length-1;i>0;i--){const j=Math
 function shuffleSeed(arr, holder){arr=[...arr]; for(let i=arr.length-1;i>0;i--){holder.rng=(Math.imul(holder.rng,1664525)+1013904223)>>>0; const j=Math.floor((holder.rng/4294967296)*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr;}
 // Run yang sudah kalah / tamat tidak disimpan, supaya Lanjutkan tidak membuka run mati.
 function runFinished(st){ return !!st && (st.ended==='loss' || (st.ended==='victory' && !st.reward) || st.modal==='runWin' || st.modal==='runLoss'); }
-function save(){if(!G)return; if(runFinished(G)){ clearSave(); return; } try{localStorage.setItem(SAVE_KEY, JSON.stringify(G));}catch(e){}}
-function load(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(x&&x.version===3&&!runFinished(x)) return x;}catch(e){} return null;}
-function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+const BACKUP_KEY='boresia2027.makefun.run.v1.bak'; // simpanan cadangan: bila kunci utama hilang/rusak waktu reload, run dipulihkan dari sini.
+function save(){if(!G)return; if(runFinished(G)){ clearSave(); return; } let s; try{ s=JSON.stringify(G); }catch(e){ return; } try{localStorage.setItem(SAVE_KEY,s);}catch(e){} try{localStorage.setItem(BACKUP_KEY,s);}catch(e){}}
+function loadOne(k){try{const x=JSON.parse(localStorage.getItem(k)||'null'); if(x&&x.version===3&&!runFinished(x)) return x;}catch(e){} return null;}
+function load(){return loadOne(SAVE_KEY)||loadOne(BACKUP_KEY);}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){} try{localStorage.removeItem(BACKUP_KEY)}catch(e){}}
+// Simpan sekali lagi saat halaman disembunyikan (HP dikunci / pindah aplikasi), supaya reload sesudahnya tidak kehilangan run.
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&G&&!runFinished(G)) save(); });
+window.addEventListener('pagehide',()=>{ if(G&&!runFinished(G)) save(); });
 function log(id,en){G.log.unshift({q:G.turn,id,en}); if(G.log.length>80) G.log.pop();}
 function setLang(v){lang=v; try{localStorage.setItem(LANG_KEY,lang)}catch(e){}; render();}
 function newState(seed=Date.now()>>>0, ministerKey='jamor'){
