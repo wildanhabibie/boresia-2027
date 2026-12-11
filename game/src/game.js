@@ -142,7 +142,7 @@ const DECREES={
 };
 // Penasihat: wajah untuk tiap dekret (gambar baru, ada cadangan bila belum diunggah).
 const ADVISORS={
-  economist:{name:'Dr. Hana Wirasena',role:['Ekonom Istana','Palace Economist'],art:'advisor_economist.png'},
+  economist:{name:'Dr. Anna Mohlon',role:['Ekonom Istana','Palace Economist'],art:'advisor_economist.png'},
   general:{name:'Jenderal Bram Kertajaya',role:['Penasihat Keamanan','Security Adviser'],art:'advisor_general.png'},
   diplomat:{name:'Duta Selma Arunika',role:['Diplomat Senior','Senior Diplomat'],art:'advisor_diplomat.png'},
   activist:{name:'Raka Purnama',role:['Aktivis Mahasiswa','Student Activist'],art:'advisor_activist.png'}
@@ -156,11 +156,11 @@ const decreeDesc=k=>DECREES[k]?t(...DECREES[k].d):'';
 const hasDecree=k=>!!G?.decrees?.includes(k);
 // Menteri pembuka: pilihan awal run, sebagian terbuka setelah pencapaian.
 const MINISTERS=[
-  {key:'jamor',name:'Jamor Moet',role:['Menteri Perdagangan','Trade Minister'],decree:'market',card:2,img:'cabinet_ministers.gif',line:['Pasar dulu, pidato belakangan.','Markets first, speeches later.']},
+  {key:'jamor',name:'Jamor Moet',role:['Menteri Perdagangan','Trade Minister'],decree:'market',card:2,img:'jamor_talk.gif',line:['Pasar dulu, pidato belakangan.','Markets first, speeches later.']},
   {key:'boersa',name:'Boersa Boeg',role:['Menteri Hukum dan HAM','Law and Human Rights Minister'],decree:'blackbook',card:18,img:'meet_boersa.gif',line:['Aku minta bukti, bukan janji.','I ask for evidence, not promises.']},
   {key:'sitando',name:'Sitando Sicis',role:['Menteri Pertahanan','Defense Minister'],decree:'sea',card:25,img:'sitando_speech.gif',line:['Laut kita dijaga, bukan dirundingkan sambil tidur.','Our sea is guarded, not negotiated in our sleep.']},
   {key:'clara',name:'Clara Beatrice',role:['Aktivis Lingkungan','Environmental Activist'],decree:'social',card:12,img:'forest_report.gif',unlock:'win',line:['Hutan Kaldor masih menunggu janji kita.','The Kaldor forest still waits for our promise.']},
-  {key:'hana',name:'Hana Moeg',role:['Aktivis HAM','Human Rights Activist'],decree:'pact',card:31,img:'cabinet_ministers.gif',unlock:'boss',line:['Republik ini milik semua daerahnya.','This republic belongs to all its regions.']},
+  {key:'hana',name:'Hana Moeg',role:['Aktivis HAM','Human Rights Activist'],decree:'pact',card:31,img:'hana_protest.gif',unlock:'boss',line:['Republik ini milik semua daerahnya.','This republic belongs to all its regions.']},
   {key:'tabe',name:'Dr. Tabe Bougendis',role:['Menteri Pendidikan','Education Minister'],decree:'experts',card:11,img:'tabe_press.gif',unlock:'score',line:['Sekolah yang kuat, republik yang kuat.','Strong schools, a strong republic.']}
 ];
 const META_KEY='boresia.meta.v1';
